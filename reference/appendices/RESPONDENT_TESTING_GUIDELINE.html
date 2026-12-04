@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartSaver — User Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #CFCAB4;
+    --ink: #4A463C;
+    --muted: #766F5E;
+    --line: #A8A38F;
+    --save: #6B6A3C;
+    --on-save: #F1ECD6;
+    --peak: #9B4A33;
+    --panel: #E7E2CC;
+    --soft: #C2B99F;
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #38352D;
+    --ink: #D6D0B8;
+    --muted: #9A937D;
+    --line: #5A564A;
+    --save: #B5B070;
+    --on-save: #38352D;
+    --peak: #D98866;
+    --panel: #454137;
+    --soft: #4B4234;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    padding: 20px 18px 48px;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--line) .8px, transparent 1px);
+    background-size: 7px 7px;
+    color: var(--ink);
+    font-family: 'Zen Kaku Gothic New', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  button, input, textarea { font: inherit; }
+
+  button { color: inherit; }
+
+  .top,
+  .shell,
+  .foot {
+    width: 100%;
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: auto;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    background: var(--ink);
+    transform: rotate(45deg);
+  }
+
+  .brand p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .brand strong {
+    display: block;
+    font-size: 18px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
+  button {
+    min-height: 38px;
+    padding: 7px 13px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  button:hover { background: var(--ink); color: var(--bg); }
+  button:disabled { opacity: .35; cursor: default; }
+  button:disabled:hover { background: transparent; color: inherit; }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex="-1"]:focus-visible {
+    outline: 2px solid var(--peak);
+    outline-offset: 2px;
+  }
+
+  .icon-btn {
+    width: 38px;
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .icon { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  :root[data-theme="dark"] .icon-sun { display: block; }
+  :root[data-theme="dark"] .icon-moon { display: none; }
+  .icon-sun { display: none; }
+
+  .shell { margin-top: 28px; }
+
+  .intro {
+    margin-bottom: 18px;
+  }
+
+  .intro h1 {
+    max-width: 720px;
+    margin: 4px 0 8px;
+    font-size: clamp(28px, 6vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+  }
+
+  .intro .lead {
+    max-width: 680px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .pill {
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .carousel { margin-top: 18px; }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .progress-track {
+    height: 3px;
+    margin-bottom: 14px;
+    background: var(--line);
+  }
+
+  .progress-bar {
+    height: 3px;
+    width: 0;
+    background: var(--ink);
+    transition: width .2s ease;
+  }
+
+  .card {
+    padding: 24px;
+    background: var(--panel);
+    border: 1px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--line);
+  }
+
+  .step[hidden] { display: none; }
+
+  .step-no {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .step h2 {
+    max-width: 760px;
+    margin: 2px 0 10px;
+    font-size: clamp(24px, 4.5vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -.015em;
+  }
+
+  .step h3 {
+    margin: 20px 0 6px;
+    font-size: 14px;
+    letter-spacing: .02em;
+  }
+
+  .step p { margin: 8px 0; }
+  .step .muted { color: var(--muted); }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .mini {
+    padding: 11px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+
+  .mini strong { display: block; margin-bottom: 2px; font-size: 13px; }
+  .mini span { display: block; color: var(--muted); font-size: 12px; }
+
+  .callout {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .callout strong { display: block; margin-bottom: 2px; }
+  .callout.warn { border-color: var(--peak); }
+  .callout.warn strong { color: var(--peak); }
+  .callout.ok { border-color: var(--save); }
+  .callout.ok strong { color: var(--save); }
+
+  ol.steps-list,
+  ul.plain {
+    margin: 8px 0;
+    padding-left: 22px;
+  }
+
+  ol.steps-list li,
+  ul.plain li { margin: 6px 0; }
+
+  code {
+    padding: 0 4px;
+    border: 1px solid var(--line);
+    background: transparent;
+    font-size: .92em;
+  }
+
+  .controls {
+    position: sticky;
+    bottom: 10px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 8px;
+    background: var(--panel);
+    border: 1px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--line);
+  }
+
+  .controls button { min-width: 92px; }
+  #nextBtn { margin-left: auto; background: var(--ink); color: var(--bg); }
+  #nextBtn:hover { background: transparent; color: var(--ink); }
+  #nextBtn:disabled { background: transparent; color: var(--ink); }
+
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin: 14px auto 0;
+  }
+
+  .dots button {
+    width: 22px;
+    min-height: 22px;
+    padding: 0;
+    border-color: var(--line);
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .dots button.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .facilitator {
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .facilitator summary { cursor: pointer; }
+  .facilitator p { margin: 6px 0; }
+
+  .finish-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+  .foot {
+    margin-top: 26px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  @media (max-width: 640px) {
+    body { padding-left: 12px; padding-right: 12px; overflow-x: clip; }
+    .top .brand { flex: 1 1 100%; }
+    .top-actions { width: 100%; justify-content: flex-end; }
+    .card { padding: 18px; box-shadow: 4px 4px 0 var(--line); }
+    .grid2 { grid-template-columns: 1fr; }
+    .controls { position: sticky; bottom: 8px; }
+    .controls button { min-width: 0; }
+    .top { align-items: flex-start; }
+    .top-actions { flex-wrap: wrap; justify-content: flex-end; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  @media print {
+    body { padding: 0; background: #fff; color: #000; font-size: 11pt; }
+    .top-actions, .controls, .dots, .progress-row, .progress-track, .foot { display: none !important; }
+    .top { border-bottom: 1px solid #000; }
+    .shell { margin-top: 12px; }
+    .intro { margin-bottom: 10px; }
+    .card { box-shadow: none; border: 1px solid #000; padding: 12px; }
+    .card,
+    .callout,
+    .mini { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+    code { border-color: #000; }
+    .step[hidden] { display: block !important; }
+    .step { break-after: page; page-break-after: always; }
+    .step:last-child { break-after: auto; page-break-after: auto; }
+    .callout, .mini { break-inside: avoid; }
+    .facilitator { display: block; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <p>SmartSaver</p>
+      <strong>User Guide</strong>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" id="themeBtn" class="icon-btn" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/></svg>
+      <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    </button>
+    <button type="button" id="printBtn">Print / PDF</button>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="intro">
+    <p class="eyebrow">Quick start guide</p>
+    <h1>Use SmartSaver, one step at a time.</h1>
+    <p class="lead">This guide covers the basics: connecting the Hub, pairing modules, setting up parts, and creating rules. Once you are set up, use whichever parts and rules suit your home. Follow the cards in order the first time.</p>
+    <div class="meta-row">
+      <span class="pill">30–45 minutes</span>
+      <span class="pill">No coding required</span>
+      <span class="pill">Use at your own pace</span>
+    </div>
+  </section>
+
+  <section class="carousel" aria-label="User guide steps">
+    <div class="progress-row">
+      <span id="stepLabel">Step 1 of 15</span>
+      <span id="stepName">Welcome</span>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+    <div id="cards">
+      <article class="card step" data-title="Welcome">
+        <p class="step-no">Step 01</p>
+        <h2>Welcome to SmartSaver.</h2>
+        <p>SmartSaver is a local-first home automation system. This guide explains the basic setup and the main parts of the dashboard.</p>
+        <p>You do not need to use every feature. Once the Hub is set up and your parts are working, you can decide which sensors, actuators, and rules are useful for your home.</p>
+        <div class="callout">
+          <strong>What you need</strong>
+          A SmartSaver Hub, at least one wireless module, a phone or laptop, your home Wi-Fi name and password, and this guide.
+        </div>
+        </article>
+
+      <article class="card step" data-title="System map" hidden>
+        <p class="step-no">Step 02</p>
+        <h2>The system at a glance.</h2>
+        <div class="grid2">
+          <div class="mini"><strong>The Hub</strong><span>The ESP32 controller. It runs the dashboard, stores parts and rules, and talks to modules.</span></div>
+          <div class="mini"><strong>Wireless modules</strong><span>Sensors and actuators that pair with the Hub over ESP-NOW.</span></div>
+          <div class="mini"><strong>The dashboard</strong><span>Your control surface at <code>smartsaver.local</code> once the Hub is on Wi-Fi.</span></div>
+          <div class="mini"><strong>The History Server</strong><span>Optional analytics: events, activity, and estimated savings.</span></div>
+        </div>
+        <h3>What this guide covers</h3>
+        <ol class="steps-list">
+          <li>Start the Hub and configure Wi-Fi and login.</li>
+          <li>Pair modules and declare the parts connected to the Hub.</li>
+          <li>Watch live readings and use manual overrides.</li>
+          <li>Add predefined and custom rules.</li>
+          <li>Download a backup and inspect the Config page.</li>
+          <li>Open History when you want to review activity and savings.</li>
+        </ol>
+        </article>
+
+      <article class="card step" data-title="Start hardware" hidden>
+        <p class="step-no">Step 03</p>
+        <h2>Power the Hub and modules.</h2>
+        <p>Connect the Hub to power. If a module is battery-powered, switch it on now. Keep modules within a few metres of the Hub during pairing.</p>
+        <ol class="steps-list">
+          <li>Wait about ten seconds for the Hub to boot.</li>
+          <li>Look for the setup Wi-Fi network named <code>SmartSaver-Setup</code>.</li>
+          <li>If you do not see it, unplug the Hub, wait five seconds, and plug it back in.</li>
+        </ol>
+        <div class="callout warn">
+          <strong>Do not pair yet</strong>
+          Pairing is done later from the Parts page. For now, only power the hardware.
+        </div>
+        </article>
+
+      <article class="card step" data-title="Setup Wi-Fi" hidden>
+        <p class="step-no">Step 04</p>
+        <h2>Connect the Hub to your home Wi-Fi.</h2>
+        <ol class="steps-list">
+          <li>On your phone or laptop, join the open Wi-Fi network <code>SmartSaver-Setup</code>.</li>
+          <li>If the setup page does not open automatically, open <code>http://192.168.4.1</code>.</li>
+          <li>Enter your home Wi-Fi network name and password.</li>
+          <li>Choose a dashboard username and a password of at least eight characters.</li>
+          <li>Select <strong>Save and reboot</strong>, then reconnect your phone or laptop to your home Wi-Fi.</li>
+        </ol>
+        <div class="callout">
+          <strong>Where is the dashboard?</strong>
+          After the reboot, open <code>http://smartsaver.local</code>. If that does not resolve, use the Hub's IP address from your router's device list.
+        </div>
+        <div class="callout warn">
+          <strong>The setup page is only for Wi-Fi and login.</strong>
+          Backup restore lives in the dashboard's Config page, not on this setup page.
+        </div>
+        </article>
+
+      <article class="card step" data-title="Sign in" hidden>
+        <p class="step-no">Step 05</p>
+        <h2>Sign in and look around.</h2>
+        <ol class="steps-list">
+          <li>Open <code>http://smartsaver.local</code>.</li>
+          <li>Sign in with the dashboard username and password you just created.</li>
+          <li>Find the theme button in the header and switch light/dark once.</li>
+          <li>Look at the bottom navigation: <strong>Home</strong>, <strong>Parts</strong>, <strong>Rules</strong>, <strong>Config</strong>.</li>
+          <li>Find the analytics icon in the header.</li>
+        </ol>
+        <div class="callout">
+          <strong>Find your way around</strong>
+          The four navigation pages are the places you will use most. The header holds the analytics shortcut and the theme toggle.
+        </div>
+        </article>
+
+      <article class="card step" data-title="Pair modules" hidden>
+        <p class="step-no">Step 06</p>
+        <h2>Pair a wireless module.</h2>
+        <ol class="steps-list">
+          <li>Open <strong>Parts</strong>.</li>
+          <li>Under <strong>Pair devices</strong>, select <strong>Open window</strong>.</li>
+          <li>Power on or reset one module. A candidate should appear while the window is open.</li>
+          <li>Give it a lowercase name using letters, digits, and underscores, for example <code>hall_motion</code>.</li>
+          <li>Approve it, then repeat for a second module if available.</li>
+        </ol>
+        <p>Paired modules appear in the list below the candidates. You can remove one with <strong>Unpair</strong>, or remove all with <strong>Unpair all</strong>.</p>
+        <div class="callout warn">
+          <strong>Names must be unique.</strong>
+          Use one name per physical module. A second motion sensor needs a different name, such as <code>garage_motion</code>.
+        </div>
+        </article>
+
+      <article class="card step" data-title="Parts" hidden>
+        <p class="step-no">Step 07</p>
+        <h2>Declare the parts connected to the Hub.</h2>
+        <p>The Parts page has two columns of toggle cards: <strong>Sensors</strong> on the left and <strong>Actuators</strong> on the right.</p>
+        <ol class="steps-list">
+          <li>Find a part you actually connected.</li>
+          <li>Turn its toggle on.</li>
+          <li>Use the search box to find a part by name if the list is long.</li>
+          <li>Select <strong>Apply &amp; Restart</strong>, then wait for the Hub to come back.</li>
+          <li>Return to Home and confirm the part appears in the live cards.</li>
+        </ol>
+        <p>Cards marked <strong>not implemented</strong> can be toggled, but they will not read or control hardware yet. For normal use, enable only the parts you actually have.</p>
+        <div class="callout">
+          <strong>Why restart?</strong>
+          The Hub rebuilds its device registry at boot, so new parts take effect after the restart.
+        </div>
+        </article>
+
+      <article class="card step" data-title="Live state and override" hidden>
+        <p class="step-no">Step 08</p>
+        <h2>Watch live state and try an override.</h2>
+        <p>Home shows one card per part. Sensors show their latest reading; actuators show On and Off controls.</p>
+        <ol class="steps-list">
+          <li>Trigger a sensor: move in front of motion, change the light, or breathe near the climate sensor.</li>
+          <li>Watch its Home card update.</li>
+          <li>On an actuator card, select <strong>On</strong> or <strong>Off</strong>.</li>
+          <li>Read the countdown that appears. While it runs, rules for that actuator are suppressed.</li>
+          <li>Select <strong>Clear overrides</strong> at the top of Home to end every override immediately.</li>
+        </ol>
+        <div class="callout ok">
+          <strong>What to notice</strong>
+          The override is a human command that temporarily wins over automation. Clearing it lets rules act again.
+        </div>
+        </article>
+
+      <article class="card step" data-title="Predefined rules" hidden>
+        <p class="step-no">Step 09</p>
+        <h2>Add a predefined rule.</h2>
+        <ol class="steps-list">
+          <li>Open <strong>Rules</strong>.</li>
+          <li>Find a category such as <strong>Security</strong>, <strong>Power Savings</strong>, <strong>Comfort</strong>, or <strong>Lighting</strong>.</li>
+          <li>The number in brackets is how many combinations are available for your current parts.</li>
+          <li>Open a category. Select one available bundle.</li>
+          <li>Select <strong>Add selected rules</strong> inside the popup.</li>
+        </ol>
+        <p>Unimplemented bundles are marked <strong>UNIMPLEMENTED</strong> and cannot be selected. Rules using two different motion sensors appear as separate rows, so choose the correct physical device.</p>
+        <div class="callout">
+          <strong>Rule list</strong>
+          The rule list scrolls after two cards. Use Edit to change a rule or Delete to remove it.
+        </div>
+        </article>
+
+      <article class="card step" data-title="Custom rule" hidden>
+        <p class="step-no">Step 10</p>
+        <h2>Create a rule from scratch.</h2>
+        <ol class="steps-list">
+          <li>On Rules, select <strong>Create custom rule</strong>.</li>
+          <li><strong>Name</strong> the rule, for example <code>motion_buzzer</code>.</li>
+          <li><strong>Trigger</strong>: choose the device and state that should start it.</li>
+          <li><strong>Action</strong>: choose the device and what it should do.</li>
+          <li><strong>Review</strong> the name, trigger, and action, then select <strong>Create rule</strong>.</li>
+        </ol>
+        <p>To change it later, select <strong>Edit</strong> on the rule card. The same four-step wizard opens with the saved values.</p>
+        <div class="callout warn">
+          <strong>One trigger, one action.</strong>
+          A rule cannot require two conditions at once. Use two separate rules if needed.
+        </div>
+        </article>
+
+      <article class="card step" data-title="Everyday automation" hidden>
+        <p class="step-no">Step 11</p>
+        <h2>Use automation in everyday life.</h2>
+        <p>Rules can connect a sensor to an action. These are common ways to use them:</p>
+        <ul class="plain">
+          <li><strong>Motion + buzzer</strong> — a short alert when someone walks in.</li>
+          <li><strong>Motion + lamp or relay</strong> — turn a light on when motion is detected and off when the area clears.</li>
+          <li><strong>Climate + heater or fan</strong> — switch heating or cooling on when the room crosses a temperature.</li>
+          <li><strong>RTC + lamp or relay</strong> — run something on a daily schedule.</li>
+          <li><strong>Light + lamp</strong> — turn a lamp on when the room gets dark.</li>
+        </ul>
+        <p>Start with one room and one routine. You can add, edit, or remove rules as your needs change.</p>
+        <div class="callout">
+          <strong>Buzzer actions</strong>
+          The buzzer supports On, Off, and Alarm. Alarm beeps intermittently for one minute, then stops.
+        </div>
+        <div class="callout warn">
+          <strong>Use safe loads.</strong>
+          If a heater, fan, lamp, or valve is connected, keep it in a safe, supervised area and stop immediately if anything feels unsafe.
+        </div>
+      </article>
+
+      <article class="card step" data-title="Backup" hidden>
+        <p class="step-no">Step 12</p>
+        <h2>Back up and restore the configuration.</h2>
+        <ol class="steps-list">
+          <li>Open <strong>Config</strong>.</li>
+          <li>Select <strong>Backup &amp; restore</strong>.</li>
+          <li>Select <strong>Download backup</strong>.</li>
+          <li>Open the file and check that it includes parts, rules, pairing, timezone, and buzzer settings.</li>
+          <li>It should <strong>not</strong> contain your Wi-Fi password or dashboard login.</li>
+          <li>Restore only when you intend to replace the current setup: restoring replaces parts, rules, pairing, and preferences, but keeps the current Wi-Fi and login.</li>
+        </ol>
+        <div class="callout warn">
+          <strong>Restore is destructive to system data.</strong>
+          It replaces the current parts, rules, and pairing. Do not restore over work you want to keep unless you have a backup.
+        </div>
+        </article>
+
+      <article class="card step" data-title="Config" hidden>
+        <p class="step-no">Step 13</p>
+        <h2>Explore Config safely.</h2>
+        <p>Config is a grid of six tiles. Each opens its own panel.</p>
+        <div class="grid2">
+          <div class="mini"><strong>Wi-Fi</strong><span>Change the home network.</span></div>
+          <div class="mini"><strong>Dashboard login</strong><span>Change the username and password.</span></div>
+          <div class="mini"><strong>Clock &amp; time zone</strong><span>Set the UTC offset and RTC time.</span></div>
+          <div class="mini"><strong>Backup &amp; restore</strong><span>Download or restore configuration.</span></div>
+          <div class="mini"><strong>Restart</strong><span>Reboot the Hub without changing data.</span></div>
+          <div class="mini"><strong>Reset hub data</strong><span>Clear parts, rules, login, or everything.</span></div>
+        </div>
+        <p>Open <strong>Clock &amp; time zone</strong> and check the displayed RTC time. You may change the UTC offset if it is wrong, then save.</p>
+        <div class="callout warn">
+          <strong>Reset actions cannot be undone.</strong>
+          Reset actions clear parts, rules, login, or everything. Factory reset removes pairing and provisioning too.
+        </div>
+        </article>
+
+      <article class="card step" data-title="History" hidden>
+        <p class="step-no">Step 14</p>
+        <h2>Open the history and analytics.</h2>
+        <ol class="steps-list">
+          <li>Select the analytics icon in the top-right header.</li>
+          <li>The History Server opens in a new page.</li>
+          <li>Look at recent events, activity over time, and estimated savings.</li>
+          <li>Return to the Hub dashboard when finished.</li>
+        </ol>
+        <p>History requires the Hub to reach the internet. If it does not load, note what you see and continue.</p>
+        </article>
+
+      <article class="card step" data-title="You're ready" hidden>
+        <p class="step-no">Step 15</p>
+        <h2>You’re ready to use SmartSaver.</h2>
+        <p>The Hub can stay powered on and continue running your rules. The rest is up to you.</p>
+        <h3>Make it yours</h3>
+        <ul class="plain">
+          <li>Add or remove parts as your setup changes.</li>
+          <li>Edit or delete rules whenever your routine changes.</li>
+          <li>Check History to see activity and estimated savings.</li>
+          <li>Download a fresh backup after making changes you want to keep.</li>
+          <li>Use the theme toggle whenever you prefer a darker dashboard.</li>
+        </ul>
+        <div class="callout ok">
+          <strong>Start small</strong>
+          One reliable routine is more useful than a complicated setup. Add more only when you need it.
+        </div>
+        <div class="finish-actions">
+          <button type="button" id="finishPrint">Print this guide</button>
+        </div>
+      </article>
+    </div>
+
+    <nav class="controls" aria-label="Guide navigation">
+      <button type="button" id="prevBtn">Back</button>
+      <button type="button" id="nextBtn">Next step</button>
+    </nav>
+    <div class="dots" id="dots" aria-label="Jump to step"></div>
+  </section>
+</main>
+
+<footer class="foot">
+    SmartSaver user guide · Local-first home automation · Page <span id="footStep">1</span>
+  </footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var cards = document.getElementById("cards");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var stepLabel = document.getElementById("stepLabel");
+  var stepName = document.getElementById("stepName");
+  var progressBar = document.getElementById("progressBar");
+  var dots = document.getElementById("dots");
+  var footStep = document.getElementById("footStep");
+  var index = 0;
+  var touchStart = null;
+
+  function savedStep() {
+    try {
+      return parseInt(localStorage.getItem("ss-guide-step") || "0", 10) || 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function saveStep(value) {
+    try { localStorage.setItem("ss-guide-step", String(value)); } catch (e) {}
+  }
+
+  function updateThemeButton() {
+    var button = document.getElementById("themeBtn");
+    if (!button) { return; }
+    var dark = root.dataset.theme === "dark";
+    button.classList.toggle("is-dark", dark);
+    var label = dark ? "Switch to light mode" : "Switch to dark mode";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    try { localStorage.setItem("ss-guide-theme", theme); } catch (e) {}
+    updateThemeButton();
+  }
+
+  (function initTheme() {
+    var stored = null;
+    try { stored = localStorage.getItem("ss-guide-theme"); } catch (e) {}
+    if (stored === "dark" || stored === "light") {
+      root.dataset.theme = stored;
+    }
+    updateThemeButton();
+  })();
+
+  var themeBtn = document.getElementById("themeBtn");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    });
+  }
+
+  function buildDots() {
+    dots.innerHTML = "";
+    steps.forEach(function (step, i) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = String(i + 1);
+      button.setAttribute("aria-label", "Go to step " + (i + 1) + ": " + step.dataset.title);
+      button.addEventListener("click", function () { show(i); });
+      dots.appendChild(button);
+    });
+  }
+
+  function show(next, focusHeading) {
+    index = Math.max(0, Math.min(steps.length - 1, next));
+    steps.forEach(function (step, i) {
+      step.hidden = i !== index;
+    });
+    var step = steps[index];
+    stepLabel.textContent = "Step " + (index + 1) + " of " + steps.length;
+    stepName.textContent = step.dataset.title || "";
+    footStep.textContent = String(index + 1);
+    progressBar.style.width = ((index + 1) / steps.length * 100) + "%";
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === steps.length - 1;
+    nextBtn.textContent = index === steps.length - 1 ? "Finished" : "Next step";
+    Array.prototype.forEach.call(dots.children, function (dot, i) {
+      dot.classList.toggle("active", i === index);
+      dot.setAttribute("aria-current", i === index ? "step" : "false");
+    });
+    saveStep(index);
+    try {
+      history.replaceState(null, "", "#step-" + (index + 1));
+    } catch (e) {}
+    if (focusHeading) {
+      var heading = step.querySelector("h2");
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  prevBtn.addEventListener("click", function () { show(index - 1, true); });
+  nextBtn.addEventListener("click", function () {
+    if (index < steps.length - 1) { show(index + 1, true); }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    var tag = (event.target && event.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") { return; }
+    if (event.key === "ArrowRight") { event.preventDefault(); show(index + 1, true); }
+    if (event.key === "ArrowLeft") { event.preventDefault(); show(index - 1, true); }
+  });
+
+  cards.addEventListener("touchstart", function (event) {
+    if (event.touches.length === 1) { touchStart = event.touches[0].clientX; }
+  }, { passive: true });
+  cards.addEventListener("touchend", function (event) {
+    if (touchStart === null || !event.changedTouches.length) { return; }
+    var delta = event.changedTouches[0].clientX - touchStart;
+    touchStart = null;
+    if (Math.abs(delta) < 45) { return; }
+    show(index + (delta < 0 ? 1 : -1), true);
+  }, { passive: true });
+
+  buildDots();
+
+  var hash = parseInt((location.hash.match(/^#step-(\d+)$/) || [])[1] || "0", 10);
+  var start = hash ? hash - 1 : savedStep();
+  show(Math.max(0, Math.min(steps.length - 1, start)), false);
+
+  var printBtn = document.getElementById("printBtn");
+  var finishPrint = document.getElementById("finishPrint");
+  function printGuide() { window.print(); }
+  if (printBtn) { printBtn.addEventListener("click", printGuide); }
+  if (finishPrint) { finishPrint.addEventListener("click", printGuide); }
+})();
+</script>
+</body>
+</html>
